@@ -24,21 +24,27 @@ function Posts() {
     fetchPosts();
   }, []);
 
-  return (
-    <div>
-      <h1>Posts</h1>
-      <Link to="/create">Create Post</Link>
+return (
+  <div className="container">
+    <h1>Posts</h1>
 
-      {posts.map(post => (
-        <div key={post.id}>
-          <img src={post.imageUrl} width="200" />
-          <h2>{post.title}</h2>
-          <p>{post.description}</p>
-          <button onClick={() => deletePost(post.id)}>Delete</button>
-        </div>
-      ))}
-    </div>
-  );
+    <Link to="/create" className="link-btn">
+      Create Post
+    </Link>
+
+    {posts.map(post => (
+      <div key={post.id} className="card">
+        <img src={post.imageUrl} alt={post.title} />
+        <h2>{post.title}</h2>
+        <p>{post.description}</p>
+        <br />
+        <button onClick={() => deletePost(post.id)}>
+          Delete
+        </button>
+      </div>
+    ))}
+  </div>
+);
 }
 
 export default Posts;
